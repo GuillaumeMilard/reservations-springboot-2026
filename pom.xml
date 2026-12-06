@@ -30,6 +30,7 @@
 	<properties>
 		<java.version>25</java.version>
 		<tomcat.version>11.0.29</tomcat.version>
+		<hibernate.version>7.4.17.Final</hibernate.version>
 	</properties>
 	<dependencies>
 		<!-- Spring Data JPA -->

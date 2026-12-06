@@ -9,13 +9,14 @@
   <body>
     <div class="container">
       <div layout:fragment="content">
-        <h3 th:text="${title}">Liste des artistes</h3>
+        <h2 th:text="${title}">Liste des artistes</h2>
 
         <table th:unless="${#lists.isEmpty(artists)}">
           <thead>
             <tr>
               <th>Firstname</th>
               <th>Lastname</th>
+              <th colspan="2">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -23,6 +24,8 @@
               <td th:text="${artist.firstname}">Bob</td>
               <td><a th:text="${artist.lastname}"
                      th:href="@{/artists/{id}(id=${artist.id})}">Sull</a></td>
+              <td><a th:href="@{/artists/{id}(id=${artist.id})}">View</a></td>
+              <td><a th:href="@{/artists/{id}/edit(id=${artist.id})}">Edit</a></td>
             </tr>
           </tbody>
         </table>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:layout="http://www.ultraq.net.mx/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+  <head>
+    <title>Création d'un artiste</title>
+    <style>
+        .fieldError { color: red; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div layout:fragment="content">
+        <h2>Nouvel artiste</h2>
+
+        <form th:action="@{/artists/create}" th:object="${artist}" method="post">
+          <div>
+            <label for="firstname">Firstname</label>
+            <input type="text" id="firstname" th:field="*{firstname}" maxlength="60" required />
+            <div class="fieldError" th:if="${#fields.hasErrors('firstname')}" th:errors="*{firstname}"></div>
+          </div>
+          <div>
+            <label for="lastname">Lastname</label>
+            <input type="text" id="lastname" th:field="*{lastname}" maxlength="60" required />
+            <div class="fieldError" th:if="${#fields.hasErrors('lastname')}" th:errors="*{lastname}"></div>
+          </div>
+          <div>
+            <button type="submit" th:text="Ajouter">Ajouter</button>
+            <a th:href="${back}">Annuler</a>
+          </div>
+        </form>
+        <nav><a th:href="@{/artists}">Retour à l'index</a></nav>
+      </div>
+    </div>
+  </body>
+</html>

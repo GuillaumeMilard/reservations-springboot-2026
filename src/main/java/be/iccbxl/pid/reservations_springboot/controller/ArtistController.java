@@ -6,13 +6,10 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.web.bind.annotation.PutMapping;
 
 @Controller
 public class ArtistController {
@@ -25,6 +22,7 @@ public class ArtistController {
     }
 
     // Afficher la liste des artistes
+    //--------------------------------------------------------------------------------
     @GetMapping("/artists")
     public String index(Model model) {
 
@@ -40,6 +38,7 @@ public class ArtistController {
     }
 
     // Afficher les détails d'un artiste
+    //----------------------------------------------------------------------------------
     @GetMapping("/artists/{id}")
     public String show(@PathVariable("id") Long id,
                        Model model) {
@@ -56,6 +55,7 @@ public class ArtistController {
     }
 
     // Afficher le formulaire de modification d'un artiste
+    //----------------------------------------------------------------------------------
     @GetMapping("/artists/{id}/edit")
     public String edit(Model model,
                        @PathVariable("id") Long id,
@@ -77,6 +77,7 @@ public class ArtistController {
     }
 
     // Mettre à jour un artiste existant
+    //----------------------------------------------------------------------------------
     @PutMapping("/artists/{id}/edit")
     public String update(@Valid @ModelAttribute Artist artist,
                          BindingResult bindingResult,
@@ -102,4 +103,37 @@ public class ArtistController {
         return "redirect:/artists/" + artist.getId();
     }
 
+    // Afficher le formulaire de création d'un nouvel artiste
+    //----------------------------------------------------------------------------------
+    @GetMapping("/artists/create")
+    public String create(Model model) {
+
+        // Créer un nouvel objet Artist pour le formulaire
+        Artist artist = new Artist();
+
+        // Ajouter l'objet Artist au modèle pour l'affichage dans la vue
+        model.addAttribute("artist", artist);
+
+        // Retourner le nom de la vue à afficher pour la création d'un artiste
+        return "artist/create";
+    }
+
+    // Enregistrer un nouvel artiste
+    //----------------------------------------------------------------------------------
+    @PostMapping("/artists/create")
+    public String store(@Valid @ModelAttribute Artist artist,
+                         BindingResult bindingResult,
+                         Model model) {
+
+        // Vérifier les erreurs de validation
+        if (bindingResult.hasErrors()) {
+            return "artist/create";
+        }
+
+        // Enregistrer le nouvel artiste via le service
+        artistService.addArtist(artist);
+
+        // Rediriger vers la page de l'artiste après la création
+        return "redirect:/artists" + artist.getId();
+    }
 }

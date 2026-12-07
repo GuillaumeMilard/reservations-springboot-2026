@@ -68,7 +68,7 @@ public class ArtistController {
         //Générer le lien retour pour l'annulation
         String referrer = request.getHeader("Referer");
 
-        if(referrer != null && !referrer.isBlank()) {
+        if (referrer != null && !referrer.isBlank()) {
             model.addAttribute("back", referrer);
         } else {
             model.addAttribute("back", "/artists/" + artist.getId());
@@ -92,7 +92,7 @@ public class ArtistController {
         // Vérifier l'existence de l'artiste
         Artist existing = artistService.getArtist(id);
 
-        if(existing == null) {
+        if (existing == null) {
             return "artist/index";
         }
 
@@ -122,8 +122,8 @@ public class ArtistController {
     //----------------------------------------------------------------------------------
     @PostMapping("/artists/create")
     public String store(@Valid @ModelAttribute Artist artist,
-                         BindingResult bindingResult,
-                         Model model) {
+                        BindingResult bindingResult,
+                        Model model) {
 
         // Vérifier les erreurs de validation
         if (bindingResult.hasErrors()) {
@@ -134,6 +134,21 @@ public class ArtistController {
         artistService.addArtist(artist);
 
         // Rediriger vers la page de l'artiste après la création
-        return "redirect:/artists" + artist.getId();
+        return "redirect:/artists/" + artist.getId();
+    }
+
+    // Supprimer un artiste
+    //----------------------------------------------------------------------------------
+    @DeleteMapping("/artists/{id}")
+    public String delete(@PathVariable("id") Long id) {
+
+        // Vérifier l'existence de l'artiste avant de le supprimer
+        Artist existing = artistService.getArtist(id);
+        if (existing != null) {
+            artistService.deleteArtist(id);
+        }
+
+        // Rediriger vers la page de l'index des artistes après la suppression
+        return "redirect:/artists";
     }
 }

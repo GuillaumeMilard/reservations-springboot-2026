@@ -18,19 +18,27 @@
   </head>
 
   <body>
-      <!-- En-tête commun -->
+      <!-- Header commun -->
       <div th:replace="~{fragments/header :: header}">
         Header here
       </div>
 
-      <!-- Contenu principal propre à chaque page -->
-      <div class="container">
+      <!-- Contenu principal -->
+      <main class="container mt-3">
+
+        <!-- Notifications communes -->
+        <div th:replace="~{fragments/notifications :: notifications}">
+          Notifications here
+        </div>
+
+        <!-- Contenu principal des templates enfants -->
         <div layout:fragment="content">
           Main content will be inserted here.
         </div>
-      </div>
 
-      <!-- Pied de page commun -->
+      </main>
+
+      <!-- Footer commun -->
       <div th:replace="~{fragments/footer :: footer}">
         Footer here
       </div>

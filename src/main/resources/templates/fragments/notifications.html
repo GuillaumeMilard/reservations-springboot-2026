@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Notifications fragment</title>
+  </head>
+
+  <body>
+
+    <div id="notification" th:fragment="notifications">
+
+      <!-- Notification de succès -->
+        <div th:if="${successMessage}"
+             class="alert alert-success alert-dismissible fade show"
+             role="alert">
+          <span th:text="${successMessage}"></span>
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="alert"
+                  aria-label="Close">
+          </button>
+        </div>
+
+      <!-- Notification d'erreur -->
+        <div th:if="${errorMessage}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+          <span th:text="${errorMessage}"></span>
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="alert"
+                  aria-label="Close">
+          </button>
+        </div>
+
+    </div>
+
+  </body>
+</html>

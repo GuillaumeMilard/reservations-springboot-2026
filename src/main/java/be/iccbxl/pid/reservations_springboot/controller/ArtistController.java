@@ -10,13 +10,16 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class ArtistController {
 
+    //Déclaration d'une instance du service ArtistService
+    // pour gérer les opérations liées aux artistes
     private final ArtistService artistService;
 
-    //injection de dépendance du service ArtistService via le constructeur
+    //Injection de dépendance du service ArtistService via le constructeur
     public ArtistController(ArtistService artistService) {
         this.artistService = artistService;
     }
@@ -82,10 +85,16 @@ public class ArtistController {
     public String update(@Valid @ModelAttribute Artist artist,
                          BindingResult bindingResult,
                          @PathVariable long id,
-                         Model model) {
+                         Model model,
+                         RedirectAttributes redirectAttributes) {
 
         // Vérifier les erreurs de validation
         if (bindingResult.hasErrors()) {
+
+            // Ajouter un message d'erreur au modèle pour l'affichage dans la vue
+            model.addAttribute("errorMessage",
+                               "Échec de la modification de l'artiste !");
+
             return "artist/edit";
         }
 
@@ -99,6 +108,10 @@ public class ArtistController {
         // Enregistrer les modifications
         artistService.updateArtist(id, artist);
 
+        // Ajouter un message de succès pour l'utilisateur
+        redirectAttributes.addFlashAttribute("successMessage",
+                                             "Artiste modifié avec succès.");
+
         // Rediriger vers la page de l'artiste après la mise à jour
         return "redirect:/artists/" + artist.getId();
     }
@@ -108,11 +121,11 @@ public class ArtistController {
     @GetMapping("/artists/create")
     public String create(Model model) {
 
-        // Créer un nouvel objet Artist pour le formulaire
-        Artist artist = new Artist();
-
-        // Ajouter l'objet Artist au modèle pour l'affichage dans la vue
-        model.addAttribute("artist", artist);
+        //vérifier si le modèle contient déjà un attribut "artist",
+        // sinon en créer un nouveau
+        if(!model.containsAttribute("artist")) {
+            model.addAttribute("artist", new Artist());
+        }
 
         // Retourner le nom de la vue à afficher pour la création d'un artiste
         return "artist/create";
@@ -123,15 +136,25 @@ public class ArtistController {
     @PostMapping("/artists/create")
     public String store(@Valid @ModelAttribute Artist artist,
                         BindingResult bindingResult,
-                        Model model) {
+                        Model model,
+                        RedirectAttributes redirectAttributes) {
 
         // Vérifier les erreurs de validation
         if (bindingResult.hasErrors()) {
+
+            // Ajouter un message d'erreur au modèle pour l'affichage dans la vue
+            model.addAttribute("errorMessage",
+                               "Échec de la création de l'artiste !");
+
             return "artist/create";
         }
 
         // Enregistrer le nouvel artiste via le service
         artistService.addArtist(artist);
+
+        // Ajouter un message de succès pour l'utilisateur
+        redirectAttributes.addFlashAttribute("successMessage",
+                                             "Artiste créé avec succès.");
 
         // Rediriger vers la page de l'artiste après la création
         return "redirect:/artists/" + artist.getId();
@@ -140,12 +163,22 @@ public class ArtistController {
     // Supprimer un artiste
     //----------------------------------------------------------------------------------
     @DeleteMapping("/artists/{id}")
-    public String delete(@PathVariable("id") Long id) {
+    public String delete(@PathVariable("id") Long id,
+                         RedirectAttributes redirectAttributes) {
 
         // Vérifier l'existence de l'artiste avant de le supprimer
         Artist existing = artistService.getArtist(id);
+
         if (existing != null) {
             artistService.deleteArtist(id);
+
+            // Ajouter un message de succès pour l'utilisateur
+            redirectAttributes.addFlashAttribute("successMessage",
+                                             "Artiste supprimé avec succès.");
+        }else {
+            // Ajouter un message d'erreur au modèle pour l'affichage dans la vue
+            redirectAttributes.addFlashAttribute("errorMessage",
+                                                 "Impossible de supprimer l'artiste : artiste introuvable.");
         }
 
         // Rediriger vers la page de l'index des artistes après la suppression

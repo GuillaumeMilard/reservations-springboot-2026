@@ -1,0 +1,41 @@
+package be.iccbxl.pid.reservations_springboot.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+public class SpringSecurityConfig {
+
+    // Configuration du hachage des mots de passe
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder(
+                BCryptPasswordEncoder.BCryptVersion.$2Y, 12);
+    }
+
+    // Configuration de la sécurité Web
+    @Bean
+    public SecurityFilterChain configure(HttpSecurity http) throws Exception {
+        return http
+                // Configuration des autorisations
+                .authorizeHttpRequests(auth -> {
+                 auth.requestMatchers("/").permitAll();
+                 auth.requestMatchers("/admin").hasRole("ADMIN");
+                 auth.requestMatchers("/user").hasRole("MEMBER");
+                 auth.anyRequest().authenticated();
+              })
+                // Configuration de l'authentification
+                .formLogin(Customizer.withDefaults())
+
+                // Mémorisation de la connexion
+                .rememberMe(Customizer.withDefaults())
+
+                // Construction de la chaîne de filtres
+                .build();
+    }
+}

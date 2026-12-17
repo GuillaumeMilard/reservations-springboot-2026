@@ -23,19 +23,24 @@ public class SpringSecurityConfig {
     public SecurityFilterChain configure(HttpSecurity http) throws Exception {
         return http
                 // Configuration des autorisations
-                .authorizeHttpRequests(auth -> {
-                 auth.requestMatchers("/").permitAll();
-                 auth.requestMatchers("/admin").hasRole("ADMIN");
-                 auth.requestMatchers("/user").hasRole("MEMBER");
-                 auth.anyRequest().authenticated();
+                .authorizeHttpRequests(auth -> {auth
+                 .requestMatchers("/").permitAll()
+                 .requestMatchers("/login", "/login**", "/css/**", "/js/**").permitAll()
+                 .requestMatchers("/admin").hasRole("ADMIN")
+                 .requestMatchers("/user").hasRole("MEMBER")
+                 .anyRequest().authenticated();
               })
-                // Configuration de l'authentification
-                .formLogin(Customizer.withDefaults())
-
-                // Mémorisation de la connexion
+               .formLogin((form) -> form
+                    .loginPage("/login")
+                    .usernameParameter("login")
+                    .failureUrl("/login?loginError=true")
+                    .permitAll()
+               )
                 .rememberMe(Customizer.withDefaults())
-
-                // Construction de la chaîne de filtres
+                .logout((logout) -> logout
+                        .logoutSuccessUrl("/login?logoutSuccess=true")
+                        .permitAll()
+                )
                 .build();
     }
 }

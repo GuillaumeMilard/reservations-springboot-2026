@@ -11,10 +11,14 @@
 
     <div id="notification" th:fragment="notifications">
 
-      <!-- Notification de succès -->
+      <!-- La convention de nommage des notifications =
+           Nature de la notification : origine — mécanisme de transmission -->
+
+
+      <!-- Notification de succès : Contrôleur — Model ou Flash Attributes -->
         <div th:if="${successMessage}"
              class="alert alert-success alert-dismissible fade show"
-             role="alert">
+             role="status">
           <span th:text="${successMessage}"></span>
           <button type="button"
                   class="btn-close"
@@ -23,7 +27,8 @@
           </button>
         </div>
 
-      <!-- Notification d'erreur -->
+
+      <!-- Notification d'erreur : Contrôleur — Model ou Flash Attributes -->
         <div th:if="${errorMessage}"
              class="alert alert-danger alert-dismissible fade show"
              role="alert">

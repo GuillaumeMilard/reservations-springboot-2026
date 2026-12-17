@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+
+  <head>
+    <title>Connexion</title>
+  </head>
+
+  <body>
+
+    <div layout:fragment="content">
+
+      <h2 class="mb-4">Connexion</h2>
+
+      <form th:action="@{/login}" method="post">
+
+        <!-- Identifiant -->
+        <div class="mb-3">
+          <label for="login" class="form-label">Identifiant</label>
+          <input type="text"
+                 id="login"
+                 name="login"
+                 class="form-control"
+                 autocomplete="username"
+                 minlength="2"
+                 maxlength="60"
+                 required>
+        </div>
+
+        <!-- Mot de passe -->
+        <div class="mb-3">
+          <label for="password" class="form-label">Mot de passe</label>
+          <input type="password"
+                 id="password"
+                 name="password"
+                 class="form-control"
+                 autocomplete="current-password"
+                 required>
+        </div>
+
+        <!-- Remember-me -->
+        <div class="form-check mb-3">
+          <input type="checkbox"
+                 id="remember-me"
+                 name="remember-me"
+                 class="form-check-input">
+          <label for="remember-me" class="form-check-label">
+            Se souvenir de moi
+          </label>
+        </div>
+
+        <!-- Bouton de connexion -->
+        <button type="submit" class="btn btn-primary mt-4">
+          Se connecter
+        </button>
+
+      </form>
+
+    </div>
+  </body>
+</html>

@@ -10,7 +10,7 @@
 
   <body>
 
-    <header class="navbar navbar-expand-lg bg-dark"
+    <header class="navbar navbar-expand-lg bg-dark sticky-top"
           data-bs-theme="dark"
           th:fragment="header">
 
@@ -42,7 +42,7 @@
               <a class="nav-link"
                  th:classappend="${module == 'home'} ? 'active' : ''"
                  th:href="@{/}">
-                Accueil
+                Home
               </a>
             </li>
 
@@ -70,16 +70,17 @@
           <div sec:authorize="isAuthenticated()"
                class="d-flex align-items-center gap-3">
 
+            <!-- Identifiant de l'utilisateur -->
                 <span class="navbar-text">
                     <i class="bi bi-person-circle"></i>
-                    <span sec:authentication="name"></span>
+                    Bonjour <strong sec:authentication="name">Bob</strong> !
                 </span>
 
+            <!-- Formulaire de déconnexion -->
             <form th:action="@{/logout}" method="post">
 
               <button type="submit"
                       class="btn btn-outline-light">
-
                 <i class="bi bi-box-arrow-right"></i>
                 Se déconnecter
               </button>

@@ -2,7 +2,10 @@ package be.iccbxl.pid.reservations_springboot.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -10,6 +13,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 
 @Configuration
+@EnableMethodSecurity
 public class SpringSecurityConfig {
 
     // Configuration du hachage des mots de passe
@@ -19,25 +23,46 @@ public class SpringSecurityConfig {
                 BCryptPasswordEncoder.BCryptVersion.$2Y, 12);
     }
 
+    // Gestionnaire d'authentification
+    @Bean
+    public AuthenticationManager authenticationManager(
+            final AuthenticationConfiguration authenticationConfiguration)
+            throws Exception {
+        return authenticationConfiguration.getAuthenticationManager();
+    }
+
     // Configuration de la sécurité Web
     @Bean
     public SecurityFilterChain configure(HttpSecurity http) throws Exception {
+
         return http
-                // Configuration des autorisations
+
+                //  - Protection et intégration des requêtes HTTP -
+
+                // permettre au serveur de définir quelles origines externes
+                // sont autorisées à accéder à ses ressources depuis un navigateur
+                .cors(Customizer.withDefaults()) //Cross-Origin Resource Sharing
+
+                // empêcher l'exécution de requêtes non sollicitées au nom d'un utilisateur.
+                .csrf(Customizer.withDefaults()) // Cross-Site Request Forgery
+
+                // - Configuration des autorisations -
+                // Autorisations d'accès
                 .authorizeHttpRequests(auth -> {auth
                  .requestMatchers("/").permitAll()
-                 .requestMatchers("/login", "/login**", "/css/**", "/js/**").permitAll()
+                 .requestMatchers("/login", "/login/**", "/css/**", "/js/**").permitAll()
                  .requestMatchers("/admin").hasRole("ADMIN")
                  .requestMatchers("/user").hasRole("MEMBER")
                  .anyRequest().authenticated();
               })
+                // Authentification par formulaire
                .formLogin((form) -> form
                     .loginPage("/login")
                     .usernameParameter("login")
                     .failureUrl("/login?loginError=true")
                     .permitAll()
                )
-                // Authentification requise
+                // Gestion des accès nécessitant une authentification
                 .exceptionHandling(exception -> exception
                         .authenticationEntryPoint(
                                 new LoginUrlAuthenticationEntryPoint(
@@ -45,9 +70,13 @@ public class SpringSecurityConfig {
                                 )
                         )
                 )
+                // Mémorisation de la connexion
                 .rememberMe(Customizer.withDefaults())
+
+                // Déconnexion
                 .logout((logout) -> logout
                         .logoutSuccessUrl("/login?logoutSuccess=true")
+                        .deleteCookies("JSESSIONID")
                         .permitAll()
                 )
                 .build();

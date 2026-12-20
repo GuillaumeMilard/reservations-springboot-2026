@@ -11,6 +11,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 
 @Configuration
 @EnableMethodSecurity
@@ -46,11 +47,19 @@ public class SpringSecurityConfig {
                 // empêcher l'exécution de requêtes non sollicitées au nom d'un utilisateur.
                 .csrf(Customizer.withDefaults()) // Cross-Site Request Forgery
 
+                // Protection contre la divulgation de l'URL de provenance (Referrer-Policy) :
+                // Empêcher la transmission de l'URL de provenance dans l'en-tête HTTP Referer
+                .headers(headers -> headers
+                        .referrerPolicy(referrer -> referrer
+                                .policy(ReferrerPolicyHeaderWriter
+                                        .ReferrerPolicy.NO_REFERRER)))
+
                 // - Configuration des autorisations -
                 // Autorisations d'accès
                 .authorizeHttpRequests(auth -> {auth
                  .requestMatchers("/").permitAll()
-                 .requestMatchers("/login", "/login/**", "/css/**", "/js/**").permitAll()
+                 .requestMatchers("/login", "/login/**", "/css/**", "/js/**",
+                         "/forgot-password", "/reset-password").permitAll()
                  .requestMatchers("/admin").hasRole("ADMIN")
                  .requestMatchers("/user").hasRole("MEMBER")
                  .anyRequest().authenticated();

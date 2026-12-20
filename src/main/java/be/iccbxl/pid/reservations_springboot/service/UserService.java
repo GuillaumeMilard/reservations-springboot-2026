@@ -22,19 +22,23 @@ public class UserService {
         return users;
     }
 
-    public User getUser(long id) {
-        return userRepository.findById(id);
+    public User getUser(Long id) {
+        return userRepository.findById(id).orElse(null);
+    }
+
+    public User findByEmail(String email) {
+        return userRepository.findByEmail(email).orElse(null);
     }
 
     public void addUser(User user) {
         userRepository.save(user);
     }
 
-    public void updateUser(long id, User user) {
+    public void updateUser(Long id, User user) {
         userRepository.save(user);
     }
 
-    public void deleteUser(long id) {
+    public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }
 

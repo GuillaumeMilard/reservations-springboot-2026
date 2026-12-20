@@ -17,6 +17,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
+// Détermine comment gérer la suppression des jetons.
 public class PasswordResetTokenService {
 
     private final PasswordResetTokenRepository tokenRepository;

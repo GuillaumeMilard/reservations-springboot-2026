@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Lock;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
+// Réalise l'opération de suppression des jetons en base de données
 public interface PasswordResetTokenRepository extends JpaRepository<PasswordResetToken, Long> {
 
     // Rechercher un jeton à partir de son empreinte.
@@ -22,7 +23,8 @@ public interface PasswordResetTokenRepository extends JpaRepository<PasswordRese
     // Supprimer un jeton.
     void deleteByTokenHash(String tokenHash);
 
-    // Supprimer les jetons expirés
+    // Supprimer les jetons expirés, c'est-à-dire les jetons dont la date d'expiration
+    // est inférieure ou égale à la date passée en paramètre.
     void deleteByExpiresAtLessThanEqual(LocalDateTime date);
 
     //

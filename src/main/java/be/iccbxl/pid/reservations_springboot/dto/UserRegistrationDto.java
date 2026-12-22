@@ -1,5 +1,6 @@
 package be.iccbxl.pid.reservations_springboot.dto;
 
+import be.iccbxl.pid.reservations_springboot.validation.PasswordMatches;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -9,6 +10,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
+@PasswordMatches
 public class UserRegistrationDto {
 
     @NotBlank(message = "Le prenom est obligatoire")
@@ -27,7 +29,7 @@ public class UserRegistrationDto {
     private String login;
 
     @NotBlank(message = "Le mot de passe est obligatoire")
-    @Size(min = 6, message = "Le mot de passe doit contenir au moins 6 caractères")
+    @Size(min = 8, message = "Le mot de passe doit contenir au moins 8 caractères")
     private String password;
 
     @NotBlank(message = "Veuillez confirmer votre mot de passe")

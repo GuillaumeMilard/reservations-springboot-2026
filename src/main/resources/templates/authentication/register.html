@@ -120,7 +120,7 @@
                  name="password"
                  class="form-control"
                  th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
-                 minlength="6"
+                 minlength="8"
                  maxlength="72"
                  autocomplete="new-password"
                  required>
@@ -144,7 +144,7 @@
                  name="confirmPassword"
                  class="form-control"
                  th:classappend="${#fields.hasErrors('confirmPassword')} ? 'is-invalid' : ''"
-                 minlength="6"
+                 minlength="8"
                  maxlength="72"
                  autocomplete="new-password"
                  required>

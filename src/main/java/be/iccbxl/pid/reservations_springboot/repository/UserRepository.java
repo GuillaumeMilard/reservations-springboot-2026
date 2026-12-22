@@ -18,7 +18,11 @@ public interface UserRepository extends CrudRepository<User, Long> {
 
     Optional<User> findByEmail(String email);
 
-    // permettre de verrouiller l'utilisateur
+    boolean existsByEmail(String email);
+
+    boolean existsByLogin(String login);
+
+    // Rechercher et verrouiller un utilisateur
     // pendant une opération de création ou de consommation du jeton.
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT u FROM User u WHERE u.id = :id")

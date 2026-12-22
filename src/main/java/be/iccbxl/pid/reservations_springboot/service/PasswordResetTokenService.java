@@ -110,10 +110,10 @@ public class PasswordResetTokenService {
         // Validation du nouveau mot de passe
         if (newPassword == null
                 || newPassword.isBlank()
-                || newPassword.codePointCount(0, newPassword.length()) < 15) {
+                || newPassword.codePointCount(0, newPassword.length()) < 6) {
 
             throw new IllegalArgumentException(
-                    "Le mot de passe doit contenir au moins 15 caractères.");
+                    "Le mot de passe doit contenir au moins 6 caractères.");
         }
 
         if (newPassword.getBytes(StandardCharsets.UTF_8).length > 72) {

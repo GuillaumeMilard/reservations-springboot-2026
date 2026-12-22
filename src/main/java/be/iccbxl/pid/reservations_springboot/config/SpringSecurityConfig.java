@@ -57,11 +57,18 @@ public class SpringSecurityConfig {
                 // - Configuration des autorisations -
                 // Autorisations d'accès
                 .authorizeHttpRequests(auth -> {auth
+
                  .requestMatchers("/").permitAll()
+
+                 // l'inscription est destinée uniquement aux visiteurs non authentifiés (anonymous)
+                 .requestMatchers("/register").anonymous()
+
                  .requestMatchers("/login", "/login/**", "/css/**", "/js/**",
                          "/forgot-password", "/reset-password").permitAll()
-                 .requestMatchers("/admin").hasRole("ADMIN")
-                 .requestMatchers("/user").hasRole("MEMBER")
+
+                 .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
+                 .requestMatchers("/user", "/user/**").hasRole("MEMBER")
+
                  .anyRequest().authenticated();
               })
                 // Authentification par formulaire

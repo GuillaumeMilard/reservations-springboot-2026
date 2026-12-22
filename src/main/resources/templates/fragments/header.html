@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"
       xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/thymeleaf/extras/springsecurity">
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
   <head>
     <meta charset="UTF-8">
@@ -62,6 +62,11 @@
             <a th:href="@{/login}" class="btn btn-outline-light">
               <i class="bi bi-box-arrow-in-right"></i>
               Se connecter
+            </a>
+
+            <a th:href="@{/register}"
+               class="btn btn-primary">
+              S'inscrire
             </a>
 
           </div>

@@ -2,6 +2,7 @@ package be.iccbxl.pid.reservations_springboot.service;
 
 import be.iccbxl.pid.reservations_springboot.model.User;
 import be.iccbxl.pid.reservations_springboot.repository.UserRepository;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -22,15 +23,13 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     @Override
+    @NullMarked
     public UserDetails loadUserByUsername(String username)
             throws UsernameNotFoundException {
 
-        final User user = userRepository.findByLogin(username);
-
-        if (user == null) {
-            throw new UsernameNotFoundException(
-                    "User " + username + " not found");
-        }
+        final User user = userRepository.findByLogin(username)
+                .orElseThrow(() -> new UsernameNotFoundException(
+                        "User " + username + " not found"));
 
         return new org.springframework.security.core.userdetails.User(
                 username,

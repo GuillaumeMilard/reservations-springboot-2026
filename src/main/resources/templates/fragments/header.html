@@ -17,7 +17,7 @@
       <div class="container">
 
         <!-- Nom de l'application -->
-        <a class="navbar-brand" th:href="@{/}">
+        <a class="navbar-brand" href="#">
           Réservations
         </a>
 
@@ -64,8 +64,8 @@
               Se connecter
             </a>
 
-            <a th:href="@{/register}"
-               class="btn btn-primary">
+            <a th:href="@{/register}" class="btn btn-outline-light">
+              <i class="bi bi-person-plus"></i>
               S'inscrire
             </a>
 
@@ -75,22 +75,25 @@
           <div sec:authorize="isAuthenticated()"
                class="d-flex align-items-center gap-3">
 
-            <!-- Identifiant de l'utilisateur -->
-                <span class="navbar-text">
-                    <i class="bi bi-person-circle"></i>
-                    Bonjour <strong sec:authentication="name">Bob</strong> !
-                </span>
+              <!-- Login de l'utilisateur -->
+              <span class="navbar-text">
+                  <i class="bi bi-person-circle"></i>
+                  Bonjour <strong sec:authentication="name">Bob</strong> !
+              </span>
 
-            <!-- Formulaire de déconnexion -->
-            <form th:action="@{/logout}" method="post">
+              <!-- Lien vers le profil -->
+              <a th:href="@{/profile}" class="btn btn-outline-light">
+                  <i class="bi bi-person-vcard"></i>
+                  Mon profil
+              </a>
 
-              <button type="submit"
-                      class="btn btn-outline-light">
-                <i class="bi bi-box-arrow-right"></i>
-                Se déconnecter
-              </button>
-
-            </form>
+              <!-- Formulaire de déconnexion -->
+              <form th:action="@{/logout}" method="post">
+                  <button type="submit" class="btn btn-outline-light">
+                      <i class="bi bi-box-arrow-right"></i>
+                      Se déconnecter
+                  </button>
+              </form>
 
           </div>
 

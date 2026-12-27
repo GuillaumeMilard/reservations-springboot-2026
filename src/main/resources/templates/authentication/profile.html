@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+
+<head>
+    <title>Mon profil</title>
+</head>
+
+<body>
+<div layout:fragment="content">
+
+    <!-- Consultation du profil -->
+    <section th:unless="${param.edit != null}">
+
+        <h2 class="mb-4">Mon profil</h2>
+
+        <h3 class="text-primary" th:text="|${user.firstname} ${user.lastname}|">
+            Bob Sull
+        </h3>
+
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <th scope="row">Login</th>
+                    <td th:text="${profileLogin}">bob</td>
+                </tr>
+                <tr>
+                    <th scope="row">Adresse e-mail</th>
+                    <td th:text="${user.email}">bob@example.com</td>
+                </tr>
+                <tr>
+                    <th scope="row">Langue</th>
+                    <td th:text="${userLanguage}">Français</td>
+                </tr>
+                <tr>
+                    <th scope="row">Rôle</th>
+                    <td th:text="${profileRole}">Membre</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a th:href="@{/profile(edit=true)}"
+           class="btn btn-primary">
+            Modifier
+        </a>
+
+    </section>
+
+    <!-- Modification du profil -->
+    <section th:if="${param.edit != null}">
+
+        <h2 class="mb-4">Modifier mon profil</h2>
+
+        <form th:action="@{/profile(edit=true)}"
+              th:object="${user}"
+              method="post">
+
+            <!-- Prénom -->
+            <div class="mb-3">
+                <label for="firstname" class="form-label fw-bold">Prénom</label>
+
+                <input type="text"
+                       id="firstname"
+                       th:field="*{firstname}"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('firstname')} ? 'is-invalid' : ''"
+                       minlength="2"
+                       maxlength="60"
+                       autocomplete="given-name"
+                       required>
+
+                <div th:errors="*{firstname}"
+                     class="invalid-feedback"></div>
+            </div>
+
+            <!-- Nom -->
+            <div class="mb-3">
+                <label for="lastname" class="form-label fw-bold">Nom</label>
+
+                <input type="text"
+                       id="lastname"
+                       th:field="*{lastname}"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('lastname')} ? 'is-invalid' : ''"
+                       minlength="2"
+                       maxlength="60"
+                       autocomplete="family-name"
+                       required>
+
+                <div th:errors="*{lastname}"
+                     class="invalid-feedback"></div>
+            </div>
+
+            <!-- Login non modifiable
+            <div class="mb-3">
+                <span class="form-label">Login</span>
+
+                <p class="form-control-plaintext"
+                   th:text="${profileLogin}">bob</p>
+            </div> -->
+
+            <!-- Login non modifiable -->
+            <div class="mb-3">
+                <label for="login" class="form-label fw-bold">
+                    <strong>Login</strong>
+                </label>
+
+                <input type="text"
+                       id="login"
+                       th:value="${profileLogin}"
+                       class="form-control"
+                       readonly>
+            </div>
+
+
+            <!-- Adresse e-mail -->
+            <div class="mb-3">
+                <label for="email" class="form-label fw-bold">Adresse e-mail</label>
+
+                <input type="email"
+                       id="email"
+                       th:field="*{email}"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                       maxlength="255"
+                       autocomplete="email"
+                       required>
+
+                <div th:errors="*{email}"
+                     class="invalid-feedback"></div>
+            </div>
+
+            <!-- Langue -->
+            <div class="mb-3">
+                <label for="langue" class="form-label fw-bold">Langue</label>
+
+                <select id="langue"
+                        th:field="*{langue}"
+                        class="form-select"
+                        th:classappend="${#fields.hasErrors('langue')} ? 'is-invalid' : ''"
+                        required>
+
+                    <option value="fr">Français</option>
+                    <option value="nl">Néerlandais</option>
+                    <option value="en">Anglais</option>
+
+                </select>
+
+                <div th:errors="*{langue}"
+                     class="invalid-feedback"></div>
+            </div>
+
+            <!-- Rôle non modifiable
+            <div class="mb-3">
+                <span class="form-label">Rôle</span>
+
+                <p class="form-control-plaintext"
+                   th:text="${profileRole}">Membre</p>
+            </div> -->
+
+            <!-- Rôle non modifiable -->
+            <div class="mb-3">
+                <label for="role" class="form-label fw-bold">
+                    <strong>Rôle</strong>
+                </label>
+
+                <input type="text"
+                       id="role"
+                       th:value="${profileRole}"
+                       class="form-control"
+                       readonly>
+            </div>
+
+            <br>
+            <hr class="mt-4">
+            <h3 class="my-3 text-danger">Sécurité du compte</h3>
+            <hr class="mb-4">
+
+            <!-- Mot de passe actuel -->
+            <div class="mb-3">
+                <label for="currentPassword" class="form-label fw-bold">
+                    Mot de passe actuel
+                </label>
+
+                <input type="password"
+                       id="currentPassword"
+                       name="currentPassword"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('currentPassword')} ? 'is-invalid' : ''"
+                       autocomplete="current-password">
+
+                <div th:errors="*{currentPassword}"
+                     class="invalid-feedback"></div>
+
+                <div class="form-text">
+                    Requis pour modifier votre adresse e-mail
+                    ou votre mot de passe.
+                </div>
+            </div>
+
+            <!-- Nouveau mot de passe -->
+            <div class="mb-3">
+                <label for="password" class="form-label fw-bold">
+                    Nouveau mot de passe
+                </label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
+                       minlength="8"
+                       maxlength="72"
+                       autocomplete="new-password">
+
+                <div th:errors="*{password}"
+                     class="invalid-feedback"></div>
+            </div>
+
+            <!-- Confirmation du nouveau mot de passe -->
+            <div class="mb-3">
+                <label for="confirmPassword" class="form-label fw-bold">
+                    Confirmer le nouveau mot de passe
+                </label>
+
+                <input type="password"
+                       id="confirmPassword"
+                       name="confirmPassword"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('confirmPassword')} ? 'is-invalid' : ''"
+                       minlength="8"
+                       maxlength="72"
+                       autocomplete="new-password">
+
+                <div th:errors="*{confirmPassword}"
+                     class="invalid-feedback"></div>
+
+                <div class="form-text">
+                    Laissez ces deux derniers champs vides
+                    pour conserver votre mot de passe actuel.
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Mettre à jour
+                </button>
+
+                <a th:href="@{/profile}" class="btn btn-secondary">
+                    Annuler
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+</body>
+
+</html>

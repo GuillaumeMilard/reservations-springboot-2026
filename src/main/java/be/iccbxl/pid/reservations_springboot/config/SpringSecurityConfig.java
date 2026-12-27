@@ -58,43 +58,54 @@ public class SpringSecurityConfig {
                 // Autorisations d'accès
                 .authorizeHttpRequests(auth -> {auth
 
-                 .requestMatchers("/").permitAll()
+                     // Accès public à la page d'accueil
+                     .requestMatchers("/").permitAll()
 
-                 // l'inscription est destinée uniquement aux visiteurs non authentifiés (anonymous)
-                 .requestMatchers("/register").anonymous()
+                     // l'inscription est destinée uniquement aux visiteurs non authentifiés (anonymous)
+                     .requestMatchers("/register").anonymous()
 
-                 .requestMatchers("/login", "/login/**", "/css/**", "/js/**",
-                         "/forgot-password", "/reset-password").permitAll()
+                     // Accès public aux fonctionnalités d'authentification
+                     .requestMatchers("/login", "/login/**",
+                     "/forgot-password", "/reset-password").permitAll()
 
-                 .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
-                 .requestMatchers("/user", "/user/**").hasRole("MEMBER")
+                     // Accès public aux ressources statiques
+                     .requestMatchers("/css/**", "/js/**").permitAll()
 
-                 .anyRequest().authenticated();
+                     // Espace administrateur
+                     .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
+
+                     // Espace memebre
+                     .requestMatchers("/user", "/user/**").hasRole("MEMBER")
+
+                     .anyRequest().authenticated();
               })
-                // Authentification par formulaire
-               .formLogin((form) -> form
+
+              // Authentification par formulaire
+              .formLogin((form) -> form
                     .loginPage("/login")
                     .usernameParameter("login")
                     .failureUrl("/login?loginError=true")
                     .permitAll()
                )
-                // Gestion des accès nécessitant une authentification
-                .exceptionHandling(exception -> exception
+
+              // Gestion des accès nécessitant une authentification
+              .exceptionHandling(exception -> exception
                         .authenticationEntryPoint(
                                 new LoginUrlAuthenticationEntryPoint(
                                         "/login?loginRequired=true"
                                 )
                         )
-                )
-                // Mémorisation de la connexion
-                .rememberMe(Customizer.withDefaults())
+              )
 
-                // Déconnexion
-                .logout((logout) -> logout
+              // Mémorisation de la connexion
+              .rememberMe(Customizer.withDefaults())
+
+              // Déconnexion
+              .logout((logout) -> logout
                         .logoutSuccessUrl("/login?logoutSuccess=true")
                         .deleteCookies("JSESSIONID")
                         .permitAll()
-                )
-                .build();
+              )
+              .build();
     }
 }

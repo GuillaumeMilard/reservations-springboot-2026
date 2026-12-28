@@ -3,6 +3,7 @@ package be.iccbxl.pid.reservations_springboot.controller;
 import be.iccbxl.pid.reservations_springboot.model.Artist;
 import be.iccbxl.pid.reservations_springboot.service.ArtistService;
 import jakarta.validation.Valid;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -60,6 +61,7 @@ public class ArtistController {
 
     // Afficher le formulaire de modification d'un artiste
     //----------------------------------------------------------------------------------
+    @PreAuthorize("isAuthenticated()") // Vérifie que l'utilisateur est authentifié avant d'accéder à cette méthode
     @GetMapping("/artists/{id}/edit")
     public String edit(Model model,
                        @PathVariable("id") Long id,

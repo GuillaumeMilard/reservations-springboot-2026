@@ -4,6 +4,8 @@ import be.iccbxl.pid.reservations_springboot.dto.UserProfileDto;
 import be.iccbxl.pid.reservations_springboot.model.Language;
 import be.iccbxl.pid.reservations_springboot.model.User;
 import be.iccbxl.pid.reservations_springboot.service.UserService;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.util.Arrays;
 
@@ -120,4 +123,37 @@ public class ProfileController {
 
         return "redirect:/profile";
     }
+
+    // Supprimer le compte de l'utilisateur authentifié
+    @DeleteMapping("/profile/delete")
+    public String deleteAccount(
+            Authentication authentication,
+            HttpServletRequest request,
+            RedirectAttributes redirectAttributes) throws ServletException {
+
+        // Récupérer le login de l'utilisateur authentifié
+        String login = authentication.getName();
+
+        // Empêcher un administrateur de supprimer son propre compte
+        if (request.isUserInRole("ADMIN")) {
+
+            redirectAttributes.addFlashAttribute("errorMessage",
+                    "Un administrateur ne peut pas supprimer son propre compte.");
+
+            return "redirect:/profile";
+        }
+
+        // Supprimer le compte de l'utilisateur authentifié
+        userService.deleteByLogin(login);
+
+        // Déconnecter l'utilisateur et invalider sa session
+        request.logout();
+
+        // Rediriger vers la page d'accueil après suppression
+        redirectAttributes.addFlashAttribute("successMessage",
+                "Votre compte a été supprimé avec succès.");
+
+        return "redirect:/";
+    }
+
 }

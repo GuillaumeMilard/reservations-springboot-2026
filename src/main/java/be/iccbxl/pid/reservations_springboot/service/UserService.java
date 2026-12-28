@@ -123,4 +123,18 @@ public class UserService {
         userRepository.deleteById(id);
     }
 
+    // Supprimer le compte de l'utilisateur authentifié
+    @Transactional
+    public void deleteByLogin(String login) {
+
+        // Récupérer l'utilisateur à supprimer
+        User user = getUserByLogin(login)
+                .orElseThrow(() -> new UsernameNotFoundException(
+                        "Utilisateur introuvable."));
+
+        // Supprimer l'utilisateur
+        userRepository.delete(user);
+    }
+
+
 }

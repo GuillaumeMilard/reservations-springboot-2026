@@ -41,10 +41,28 @@
             </tbody>
         </table>
 
-        <a th:href="@{/profile(edit=true)}"
-           class="btn btn-primary">
-            Modifier
-        </a>
+        <!-- Actions -->
+        <div class="d-flex gap-2">
+
+            <!-- Modifier le profil -->
+            <a th:href="@{/profile(edit=true)}"
+               class="btn btn-primary">
+                Modifier
+            </a>
+
+            <!-- Supprimer le compte -->
+            <form th:action="@{/profile/delete}"
+                  th:method="delete"
+                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer votre compte ?' +
+                   ' Cette action est irréversible.');">
+
+                <button type="submit" class="btn btn-danger">
+                    Supprimer mon compte
+                </button>
+
+            </form>
+
+        </div>
 
     </section>
 

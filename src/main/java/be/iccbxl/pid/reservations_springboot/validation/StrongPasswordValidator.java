@@ -3,14 +3,15 @@ package be.iccbxl.pid.reservations_springboot.validation;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
-import java.nio.charset.StandardCharsets;
 import java.util.regex.Pattern;
 
 public class StrongPasswordValidator
             implements ConstraintValidator<StrongPassword, String> {
 
+        // Entre 8 et 72 caractères inclus : Au moins une minuscule, une majuscule, un chiffre
+        // et un caractère spécial parmi les caractères autorisés
         private static final Pattern PASSWORD_PATTERN = Pattern.compile(
-                "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&._#^-])[A-Za-z\\d@$!%*?&._#^-]{8,}$"
+                "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&._#^-])[A-Za-z\\d@$!%*?&._#^-]{8,72}$"
         );
 
         @Override
@@ -28,8 +29,6 @@ public class StrongPasswordValidator
         public static boolean isStrongPassword(String password) {
 
             return password != null
-                    && password.getBytes(StandardCharsets.UTF_8).length <= 72
                     && PASSWORD_PATTERN.matcher(password).matches();
         }
 }
-

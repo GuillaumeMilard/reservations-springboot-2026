@@ -1,14 +1,17 @@
 package be.iccbxl.pid.reservations_springboot.validation;
 
+import be.iccbxl.pid.reservations_springboot.dto.UserProfileDto;
 import be.iccbxl.pid.reservations_springboot.dto.UserRegistrationDto;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
+import java.util.Objects;
+
 public class PasswordMatchesValidator implements
-        ConstraintValidator<PasswordMatches, UserRegistrationDto>{
+        ConstraintValidator<PasswordMatches, Object>{
 
     @Override
-    public boolean isValid(UserRegistrationDto dto, ConstraintValidatorContext context) {
+    public boolean isValid(Object dto, ConstraintValidatorContext context) {
 
         // Ne pas vérifier la concordance des mots de passe si le DTO est absent
         // et éviter une NullPointerException
@@ -16,15 +19,31 @@ public class PasswordMatchesValidator implements
             return true;
         }
 
-        // La présence des mots de passe est vérifiée par @NotBlank
-        if (dto.getPassword() == null || dto.getPassword().isBlank()
-                || dto.getConfirmPassword() == null
-                || dto.getConfirmPassword().isBlank()) {
+        String password ;
+        String confirmPassword ;
+
+        // Récupérer les mots de passe selon le type de DTO
+        if (dto instanceof UserRegistrationDto userRegistrationDto) {
+            password = userRegistrationDto.getPassword();
+            confirmPassword = userRegistrationDto.getConfirmPassword();
+
+        } else if (dto instanceof UserProfileDto userProfileDto) {
+            password = userProfileDto.getPassword();
+            confirmPassword = userProfileDto.getConfirmPassword();
+
+        } else {
+            throw new IllegalArgumentException(
+                    "Type de DTO non pris en charge.");
+        }
+
+        // Si les deux champs sont vides, le mot de passe reste inchangé
+        if ((password == null || password.isBlank())
+                && (confirmPassword == null || confirmPassword.isBlank())) {
             return true;
         }
 
         // Vérifier la concordance des mots de passe
-        if (dto.getPassword().equals(dto.getConfirmPassword())) {
+        if (Objects.equals(password, confirmPassword)) {
             return true;
         }
 
@@ -36,7 +55,7 @@ public class PasswordMatchesValidator implements
                 .addPropertyNode("confirmPassword")
                 .addConstraintViolation();
 
-        return dto.getPassword().equals(dto.getConfirmPassword());
+        return false;
     }
 
 }

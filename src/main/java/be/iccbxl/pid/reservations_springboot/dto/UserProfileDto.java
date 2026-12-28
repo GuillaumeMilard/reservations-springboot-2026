@@ -14,7 +14,7 @@ import lombok.Setter;
 @PasswordMatches(message = "Les mots de passe ne correspondent pas")
 public class UserProfileDto {
 
-    private Long id;
+    //private Long id;
 
     @NotBlank(message = "Le prénom est obligatoire.")
     @Size(min = 2, max = 60,

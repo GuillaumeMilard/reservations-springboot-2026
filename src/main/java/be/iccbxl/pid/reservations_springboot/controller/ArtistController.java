@@ -3,6 +3,7 @@ package be.iccbxl.pid.reservations_springboot.controller;
 import be.iccbxl.pid.reservations_springboot.model.Artist;
 import be.iccbxl.pid.reservations_springboot.service.ArtistService;
 import jakarta.validation.Valid;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -119,11 +120,23 @@ public class ArtistController {
     // Afficher le formulaire de création d'un nouvel artiste
     //----------------------------------------------------------------------------------
     @GetMapping("/artists/create")
-    public String create(Model model) {
+    public String create(
+            HttpServletRequest request,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
-        //vérifier si le modèle contient déjà un attribut "artist",
-        // sinon en créer un nouveau
-        if(!model.containsAttribute("artist")) {
+        // Vérifier que l'utilisateur possède le rôle administrateur
+        if (!request.isUserInRole("ADMIN")) {
+
+            redirectAttributes.addFlashAttribute("errorMessage",
+                "Vous ne disposez pas des autorisations nécessaires "
+                + "pour créer un artiste.");
+
+            return "redirect:/artists";
+        }
+
+        // Créer un artiste vide si le modèle n'en contient pas déjà un
+        if (!model.containsAttribute("artist")) {
             model.addAttribute("artist", new Artist());
         }
 

@@ -2,6 +2,7 @@ package be.iccbxl.pid.reservations_springboot.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -10,6 +11,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.expression.WebExpressionAuthorizationManager;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 
@@ -61,8 +63,14 @@ public class SpringSecurityConfig {
                      // Accès public à la page d'accueil
                      .requestMatchers("/").permitAll()
 
-                     // l'inscription est destinée uniquement aux visiteurs non authentifiés (anonymous)
-                     .requestMatchers("/register").anonymous()
+                     // Autoriser l'accès à la page d'inscription à tous les utilisateurs
+                     .requestMatchers(HttpMethod.GET, "/register").permitAll()
+
+                    // Autoriser l'accès à la page d'inscription aux utilisateurs non connectés
+                    // et aux administrateurs
+                     .requestMatchers(HttpMethod.POST, "/register").access(
+                                new WebExpressionAuthorizationManager(
+                                        "isAnonymous() or hasRole('ADMIN')"))
 
                      // Accès public aux fonctionnalités d'authentification
                      .requestMatchers("/login", "/login/**",

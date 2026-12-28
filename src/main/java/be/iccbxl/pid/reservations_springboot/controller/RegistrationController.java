@@ -2,9 +2,11 @@ package be.iccbxl.pid.reservations_springboot.controller;
 
 import be.iccbxl.pid.reservations_springboot.dto.UserRegistrationDto;
 import be.iccbxl.pid.reservations_springboot.service.UserService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -23,7 +25,21 @@ public class RegistrationController {
 
     // Afficher le formulaire d'inscription
     @GetMapping("/register")
-    public String showRegistrationForm(Model model) {
+    public String showRegistrationForm(
+            Authentication authentication,
+            HttpServletRequest request,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
+        // Empêcher un utilisateur déjà connecté de se réinscrire,
+        // sauf s'il est administrateur
+        if (authentication != null && !request.isUserInRole("ADMIN")) {
+            redirectAttributes.addFlashAttribute("errorMessage",
+                    "Vous êtes déjà inscrit !");
+            return "redirect:/";
+        }
+
+        // Afficher le formulaire d'inscription
         model.addAttribute("user", new UserRegistrationDto());
         return "authentication/register";
     }
@@ -34,7 +50,7 @@ public class RegistrationController {
             @Valid @ModelAttribute("user") UserRegistrationDto dto,
             BindingResult bindingResult,
             Model model,
-            RedirectAttributes redirAttributes) {
+            RedirectAttributes redirectAttributes) {
 
         // Vérifications complémentaires du mot de passe
         if (!bindingResult.hasErrors()) {
@@ -93,7 +109,7 @@ public class RegistrationController {
         }
 
         // Notification de succès
-        redirAttributes.addFlashAttribute("successMessage",
+        redirectAttributes.addFlashAttribute("successMessage",
                 "Inscription réussie. Vous pouvez maintenant vous connecter.");
 
         return "redirect:/login";

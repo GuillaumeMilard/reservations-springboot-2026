@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Administration</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+  <!-- Titre de la page -->
+  <h2 class="mb-3">Administration</h2>
+
+  <h3 class="text-primary mb-3">Tableau de bord</h3>
+
+  <!-- Message de bienvenue -->
+  <p>
+    Bienvenue
+    <strong sec:authentication="name">Bob</strong>
+    dans votre espace d'administration.
+  </p>
+
+  <hr>
+
+  <!-- Gestion du catalogue -->
+  <h4 class="mb-3">Gestion du catalogue</h4>
+
+  <table class="table table-striped table-hover align-middle">
+
+    <thead class="table-dark">
+    <tr>
+      <th scope="col">Ressource</th>
+      <th scope="col">Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr>
+      <th scope="row">
+        <i class="bi bi-people"></i>
+        Artistes
+      </th>
+
+      <td>
+        <a th:href="@{/artists}"
+           class="btn btn-primary btn-sm">
+          <i class="bi bi-list-ul"></i>
+          Consulter
+        </a>
+
+        <a th:href="@{/artists/create}"
+           class="btn btn-success btn-sm">
+          <i class="bi bi-plus-circle"></i>
+          Ajouter
+        </a>
+      </td>
+    </tr>
+    </tbody>
+
+  </table>
+
+  <hr>
+
+  <!-- Retour au front-office -->
+  <nav>
+    <a th:href="@{/}" class="btn btn-secondary">
+      <i class="bi bi-house"></i>
+      Voir le site
+    </a>
+  </nav>
+
+</div>
+
+</body>
+</html>

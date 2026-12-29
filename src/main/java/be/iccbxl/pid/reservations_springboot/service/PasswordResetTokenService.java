@@ -17,14 +17,14 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-// Détermine comment gérer la suppression des jetons.
+// Gérer les jetons et la réinitialisation des mots de passe
 public class PasswordResetTokenService {
 
     private final PasswordResetTokenRepository tokenRepository;
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
 
-    // Créer un jeton de réinitialisation
+    // Créer un jeton de réinitialisation du mot de passe
     @Transactional
     public String createTokenForUser(User user) {
 
@@ -34,13 +34,22 @@ public class PasswordResetTokenService {
             tokenRepository.flush();
         });
 
+        // Générer un nouveau jeton
         String token = UUID.randomUUID().toString();
+
+        // Déterminer la date et l'heure de création
+        LocalDateTime now = LocalDateTime.now();
+
+        // Créer et initialiser le jeton de réinitialisation
         PasswordResetToken resetToken = new PasswordResetToken();
         resetToken.setTokenHash(hashToken(token));
         resetToken.setUser(user);
-        resetToken.setCreatedAt(LocalDateTime.now());
-        resetToken.setExpiresAt(LocalDateTime.now().plusHours(1));
+        resetToken.setCreatedAt(now);
+        resetToken.setExpiresAt(now.plusHours(1));
+
+        // Enregistrer le jeton
         tokenRepository.save(resetToken);
+
         return token;
     }
 

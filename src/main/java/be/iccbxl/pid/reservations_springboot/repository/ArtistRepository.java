@@ -1,12 +1,13 @@
 package be.iccbxl.pid.reservations_springboot.repository;
 
 import be.iccbxl.pid.reservations_springboot.model.Artist;
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
-import java.util.Optional;
 
-public interface ArtistRepository extends CrudRepository<Artist, Long> {
+public interface ArtistRepository extends JpaRepository<Artist, Long> {
+
+    // Rechercher les artistes par nom de famille
     List<Artist> findByLastname(String lastname);
-    Artist findById(long id);
-}
+
+} 

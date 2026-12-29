@@ -4,36 +4,39 @@ import be.iccbxl.pid.reservations_springboot.model.Artist;
 import be.iccbxl.pid.reservations_springboot.repository.ArtistRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+
 @Service
 public class ArtistService {
 
     private final ArtistRepository artistRepository;
 
+    // Injection de dépendance par constructeur
     public ArtistService(ArtistRepository artistRepository) {
         this.artistRepository = artistRepository;
     }
 
+    // Récupérer tous les artistes
     public List<Artist> getAllArtists() {
-        List<Artist> artists = new ArrayList<>();
-        artistRepository.findAll().forEach(artists::add);
-        return artists;
+        return artistRepository.findAll();
     }
 
+    // Récupérer un artiste par son identifiant
     public Artist getArtist(Long id) {
         return artistRepository.findById(id).orElse(null);
     }
 
+    // Ajouter un artiste
     public void addArtist(Artist artist) {
         artistRepository.save(artist);
     }
 
+    // Modifier un artiste
     public void updateArtist(Long id, Artist artist) {
         artistRepository.save(artist);
     }
 
+    // Supprimer un artiste
     public void deleteArtist(Long id) {
         artistRepository.deleteById(id);
     }

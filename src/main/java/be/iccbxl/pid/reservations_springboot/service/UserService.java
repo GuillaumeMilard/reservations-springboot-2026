@@ -11,7 +11,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,28 +21,33 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
+    // Récupérer tous les utilisateurs
     public List<User> getAllUsers() {
-        List<User> users = new ArrayList<>();
-        userRepository.findAll().forEach(users::add);
-        return users;
+        return userRepository.findAll();
     }
 
+    // Récupérer un utilisateur par son identifiant
     public User getUser(Long id) {
         return userRepository.findById(id).orElse(null);
     }
 
+    // Rechercher un utilisateur par son adresse e-mail
     public User findByEmail(String email) {
         return userRepository.findByEmail(email).orElse(null);
     }
 
+    // Récupérer un utilisateur par son login
+    public Optional<User> getUserByLogin(String login) {
+        return userRepository.findByLogin(login);
+    }
+
+    // Vérifier si un login et une adresse e-mail sont disponibles
     public boolean isLoginAndEmailAvailable(String login, String email) {
         return !userRepository.existsByLogin(login)
                 && !userRepository.existsByEmail(email);
     }
 
-    public Optional<User> getUserByLogin(String login) {
-        return userRepository.findByLogin(login);
-    }
+
 
     @Transactional
     public void registerFromDto(UserRegistrationDto dto) {
@@ -65,10 +69,12 @@ public class UserService {
         userRepository.save(user);
     }
 
+    // Modification d'un utilisateur par un administrateur
     public void updateUser(Long id, User user) {
         userRepository.save(user);
     }
 
+    // Modification de son propre profil
     @Transactional
     public void updateUserFromDto(String login, UserProfileDto dto) {
 
@@ -119,6 +125,7 @@ public class UserService {
         userRepository.save(user);
     }
 
+    // Supprimer un utilisateur par son identifiant
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }

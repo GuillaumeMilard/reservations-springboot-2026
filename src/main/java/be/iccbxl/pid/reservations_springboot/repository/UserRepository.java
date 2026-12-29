@@ -1,29 +1,31 @@
 package be.iccbxl.pid.reservations_springboot.repository;
 
 import be.iccbxl.pid.reservations_springboot.model.User;
-import jakarta.persistence.LockModeType;
-import org.springframework.data.jpa.repository.Lock;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.CrudRepository;
-import org.springframework.data.repository.query.Param;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface UserRepository extends CrudRepository<User, Long> {
+public interface UserRepository extends JpaRepository<User, Long> {
 
     // Rechercher un utilisateur par son login (authentification et consultation)
     Optional<User> findByLogin(String login);
 
-    List<User> findByLastname(String lastname);
-
+    // Rechercher un utilisateur par son adresse e-mail
     Optional<User> findByEmail(String email);
 
+    // Rechercher les utilisateurs par leur nom de famille
+    List<User> findByLastname(String lastname);
+
+    // Vérifier l'existence d'un login
+    boolean existsByLogin(String login);
+    
+    // Vérifier l'existence d'une adresse e-mail
     boolean existsByEmail(String email);
 
-    // Vérifier si une adresse e-mail est utilisée par un autre utilisateur
+    // Vérifier si l'adresse e-mail appartient à un autre utilisateur
     boolean existsByEmailAndIdNot(String email, Long id);
 
-    boolean existsByLogin(String login);
+
 
 }

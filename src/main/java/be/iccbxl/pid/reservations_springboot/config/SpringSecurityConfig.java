@@ -111,13 +111,14 @@ public class SpringSecurityConfig {
                                 )
                         )
               )
-
+ 
               // Mémorisation de la connexion
               .rememberMe(Customizer.withDefaults())
 
               // Déconnexion
               .logout((logout) -> logout
-                        .logoutSuccessUrl("/login?logoutSuccess=true")
+                        .logoutSuccessUrl("/")
+                        // .logoutSuccessUrl("/login?logoutSuccess=true")
                         .deleteCookies("JSESSIONID")
                         .permitAll()
               )

@@ -14,7 +14,7 @@
           data-bs-theme="dark"
           th:fragment="header">
 
-      <div class="container">
+      <div class="container-fluid px-4">
 
         <!-- Nom de l'application -->
         <a class="navbar-brand" href="#">
@@ -42,7 +42,7 @@
               <a class="nav-link"
                  th:classappend="${module == 'home'} ? 'active' : ''"
                  th:href="@{/}">
-                Home
+                Accueil
               </a>
             </li>
 
@@ -50,8 +50,21 @@
               <a class="nav-link"
                  th:classappend="${module == 'artists'} ? 'active' : ''"
                  th:href="@{/artists}">
-                Artistes
+                  <i class="bi bi-people"></i>
+                  Artistes
               </a>
+            </li>
+
+            <!-- Administration : visiteurs et administrateurs -->
+            <li class="nav-item"
+                sec:authorize="isAnonymous() or hasRole('ADMIN')">
+
+              <a class="nav-link"
+                 th:classappend="${module == 'admin'} ? 'active' : ''"
+                 th:href="@{/admin}">
+                Administration
+              </a>
+
             </li>
 
           </ul>
@@ -73,7 +86,7 @@
 
           <!-- Utilisateur connecté -->
           <div sec:authorize="isAuthenticated()"
-               class="d-flex align-items-center gap-3">
+               class="d-flex flex-nowrap align-items-center gap-2 ms-auto text-nowrap">
 
               <!-- Login de l'utilisateur -->
               <span class="navbar-text">
@@ -85,6 +98,11 @@
               <a th:href="@{/profile}" class="btn btn-outline-light">
                   <i class="bi bi-person-vcard"></i>
                   Mon profil
+              </a>
+
+              <a th:href="@{/profile(edit=true)}" class="btn btn-outline-light">
+                <i class="bi bi-key"></i>
+                Modifier mot de passe
               </a>
 
               <!-- Formulaire de déconnexion -->

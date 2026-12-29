@@ -50,8 +50,10 @@ public class SpringSecurityConfig {
                 // sont autorisées à accéder à ses ressources depuis un navigateur
                 .cors(Customizer.withDefaults()) //Cross-Origin Resource Sharing
 
-                // empêcher l'exécution de requêtes non sollicitées au nom d'un utilisateur.
-                .csrf(Customizer.withDefaults()) // Cross-Site Request Forgery
+
+                // Activer la protection contre les attaques CSRF (Cross-Site Request Forgery)
+                // = empêcher l'exécution de requêtes non sollicitées au nom d'un utilisateur
+                .csrf(Customizer.withDefaults())
 
                 // Protection contre la divulgation de l'URL de provenance (Referrer-Policy) :
                 // Empêcher la transmission de l'URL de provenance dans l'en-tête HTTP Referer
@@ -111,7 +113,7 @@ public class SpringSecurityConfig {
                                 )
                         )
               )
- 
+
               // Mémorisation de la connexion
               .rememberMe(Customizer.withDefaults())
 

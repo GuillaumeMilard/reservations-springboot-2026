@@ -3,6 +3,7 @@ package be.iccbxl.pid.reservations_springboot.service;
 import be.iccbxl.pid.reservations_springboot.model.PasswordResetToken;
 import be.iccbxl.pid.reservations_springboot.model.User;
 import be.iccbxl.pid.reservations_springboot.repository.PasswordResetTokenRepository;
+import be.iccbxl.pid.reservations_springboot.validation.StrongPasswordValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
@@ -101,40 +102,38 @@ public class PasswordResetTokenService {
         }
     }
 
+    // Réinitialiser le mot de passe de l'utilisateur
     @Transactional
     public boolean resetPassword(String token, String newPassword) {
 
+        // Vérifier la présence et la longueur du jeton
         if (token == null || token.length() != 36) {
             return false;
         }
 
+        // Rechercher et verrouiller le jeton de réinitialisation
         PasswordResetToken resetToken = tokenRepository
                 .findForUpdateByTokenHash(hashToken(token))
                 .orElse(null);
 
+        // Vérifier l'existence et la validité du jeton
         if (resetToken == null || resetToken.isExpired()) {
             return false;
         }
 
-        // Validation du nouveau mot de passe
-        if (newPassword == null
-                || newPassword.isBlank()
-                || newPassword.codePointCount(0, newPassword.length()) < 6) {
-
+        // Vérifier le respect de la politique de mot de passe
+        if (!StrongPasswordValidator.isStrongPassword(newPassword)) {
             throw new IllegalArgumentException(
-                    "Le mot de passe doit contenir au moins 6 caractères.");
+                    "Le mot de passe ne respecte pas les critères de sécurité.");
         }
 
-        if (newPassword.getBytes(StandardCharsets.UTF_8).length > 72) {
-            throw new IllegalArgumentException(
-                    "Le mot de passe ne peut pas dépasser 72 octets.");
-        }
-
-        // Mettre à jour le mot de passe
+        // Récupérer l'utilisateur associé au jeton
         User user = resetToken.getUser();
 
+        // Hacher le nouveau mot de passe
         user.setPassword(passwordEncoder.encode(newPassword));
 
+        // Enregistrer les modifications
         userService.updateUser(user.getId(), user);
 
         // Supprimer définitivement le jeton utilisé

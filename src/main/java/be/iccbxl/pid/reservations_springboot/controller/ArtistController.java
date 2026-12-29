@@ -61,7 +61,7 @@ public class ArtistController {
 
     // Afficher le formulaire de modification d'un artiste
     //----------------------------------------------------------------------------------
-    @PreAuthorize("isAuthenticated()") // Vérifie que l'utilisateur est authentifié avant d'accéder à cette méthode
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/artists/{id}/edit")
     public String edit(Model model,
                        @PathVariable("id") Long id,
@@ -84,6 +84,7 @@ public class ArtistController {
 
     // Mettre à jour un artiste existant
     //----------------------------------------------------------------------------------
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/artists/{id}/edit")
     public String update(@Valid @ModelAttribute Artist artist,
                          BindingResult bindingResult,
@@ -120,22 +121,10 @@ public class ArtistController {
     }
 
     // Afficher le formulaire de création d'un nouvel artiste
-    //----------------------------------------------------------------------------------
+    //---------------------------------------------------------------------------------
+    @PreAuthorize("hasRole('ADMIN')") // Vérifie que l'utilisateur a le rôle admin avant de créer un artiste
     @GetMapping("/artists/create")
-    public String create(
-            HttpServletRequest request,
-            Model model,
-            RedirectAttributes redirectAttributes) {
-
-        // Vérifier que l'utilisateur possède le rôle administrateur
-        if (!request.isUserInRole("ADMIN")) {
-
-            redirectAttributes.addFlashAttribute("errorMessage",
-                "Vous ne disposez pas des autorisations nécessaires "
-                + "pour créer un artiste.");
-
-            return "redirect:/artists";
-        }
+    public String create(Model model) {
 
         // Créer un artiste vide si le modèle n'en contient pas déjà un
         if (!model.containsAttribute("artist")) {
@@ -148,6 +137,7 @@ public class ArtistController {
 
     // Enregistrer un nouvel artiste
     //----------------------------------------------------------------------------------
+    @PreAuthorize("hasRole('ADMIN')") // Vérifie que l'utilisateur a le rôle admin avant de créer un artiste
     @PostMapping("/artists/create")
     public String store(@Valid @ModelAttribute Artist artist,
                         BindingResult bindingResult,
@@ -177,6 +167,7 @@ public class ArtistController {
 
     // Supprimer un artiste
     //----------------------------------------------------------------------------------
+    @PreAuthorize("hasRole('ADMIN')") // Vérifie que l'utilisateur a le rôle admin avant de supprimer un artiste
     @DeleteMapping("/artists/{id}")
     public String delete(@PathVariable("id") Long id,
                          RedirectAttributes redirectAttributes) {

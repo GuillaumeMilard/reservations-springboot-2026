@@ -1,5 +1,6 @@
 package be.iccbxl.pid.reservations_springboot.config;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -63,6 +64,9 @@ public class SpringSecurityConfig {
                 // Autorisations d'accès
                 .authorizeHttpRequests(auth -> {auth
 
+                     // Autoriser le traitement interne des erreurs HTTP
+                     .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+
                      // Accès public à la page d'accueil
                      .requestMatchers("/").permitAll()
 
@@ -85,7 +89,7 @@ public class SpringSecurityConfig {
                      // Espace administrateur
                      .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
 
-                     // Espace memebre
+                     // Espace membre
                      .requestMatchers("/user", "/user/**").hasRole("MEMBER")
 
                      .anyRequest().authenticated();
